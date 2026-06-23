@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark zinc/slate base — warm stone accent */
+    --background: 240 6% 10%;
+    --foreground: 30 15% 92%;
+
+    --card: 240 5% 14%;
+    --card-foreground: 30 15% 92%;
+
+    --primary: 30 18% 88%;
+    --primary-foreground: 240 6% 10%;
+
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 30 15% 78%;
+
+    --muted: 240 5% 16%;
+    --muted-foreground: 30 8% 55%;
+
+    --accent: 30 18% 88%;
+    --accent-foreground: 240 6% 10%;
+
+    --border: 240 5% 20%;
+    --input: 240 5% 18%;
+    --ring: 30 18% 70%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Light theme override (used when client prefers light) */
+  .theme-light {
+    --background: 30 20% 97%;
+    --foreground: 240 6% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+
+    --primary: 240 6% 12%;
+    --primary-foreground: 30 15% 96%;
+
+    --secondary: 30 10% 92%;
+    --secondary-foreground: 240 6% 20%;
+
+    --muted: 30 10% 92%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 240 6% 12%;
+    --accent-foreground: 30 15% 96%;
+
+    --border: 30 10% 86%;
+    --input: 30 10% 90%;
+    --ring: 240 6% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-5xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
